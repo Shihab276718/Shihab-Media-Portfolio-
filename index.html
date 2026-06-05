@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shihab Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-dim: #8A6B3D;
+    --cream: #F5F0E8;
+    --charcoal: #0E0D0B;
+    --dark: #1A1814;
+    --mid: #2C2920;
+    --text-muted: #7A7060;
+    --text-light: #B8A98A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(14,13,11,0.95) 0%, transparent 100%);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(201,169,110,0.04) 0%, transparent 50%);
+  }
+
+  .hero-lines {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+
+  .hero-line {
+    position: absolute; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,110,0.15), transparent);
+    animation: lineSweep 8s ease-in-out infinite;
+  }
+
+  @keyframes lineSweep {
+    0%, 100% { transform: translateX(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-size: clamp(64px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.95;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero-title-2 {
+    font-size: clamp(64px, 8vw, 110px);
+    font-weight: 300;
+    line-height: 0.95;
+    margin-bottom: 48px;
+    color: var(--text-muted);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-light);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 24px; align-items: center;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 16px 40px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+
+  .btn-primary:hover { color: var(--charcoal); }
+  .btn-primary:hover::before { transform: translateX(0); }
+
+  .hero-scroll {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .scroll-line {
+    width: 60px; height: 1px;
+    background: var(--text-muted);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .hero-number {
+    position: absolute;
+    right: 60px; bottom: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 200px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.04);
+    line-height: 1;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--gold);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker {
+    display: inline-flex; gap: 0;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--charcoal);
+    text-transform: uppercase;
+    padding: 0 40px;
+  }
+
+  .ticker-sep {
+    color: rgba(14,13,11,0.4);
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ABOUT */
+  .section {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-title {
+    font-size: clamp(40px, 4vw, 62px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  .about-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .about-body {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    margin-top: 60px;
+  }
+
+  .stat-item {
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding-top: 20px;
+  }
+
+  .stat-number {
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* SERVICES */
+  .services-bg {
+    background: var(--dark);
+  }
+
+  .services-title {
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 300;
+    margin-bottom: 80px;
+    max-width: 600px;
+    line-height: 1.1;
+  }
+
+  .services-title em { font-style: italic; color: var(--gold); }
+
+  .service-list { border-top: 1px solid rgba(201,169,110,0.1); }
+
+  .service-item {
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    padding: 40px 0;
+    display: grid;
+    grid-template-columns: 60px 1fr 200px;
+    gap: 40px;
+    align-items: start;
+    cursor: default;
+    transition: padding 0.3s ease;
+  }
+
+  .service-item:hover {
+    padding-left: 20px;
+  }
+
+  .service-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--gold-dim);
+    padding-top: 4px;
+  }
+
+  .service-name {
+    font-size: 32px;
+    font-weight: 300;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+  }
+
+  .service-item:hover .service-name { color: var(--gold); }
+
+  .service-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  .service-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 6px 14px;
+    display: inline-block;
+    margin-top: 4px;
+    align-self: start;
+  }
+
+  /* PROCESS */
+  .process-title {
+    font-size: clamp(42px, 4vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 80px;
+  }
+
+  .process-title em { font-style: italic; color: var(--gold); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-left: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .process-step {
+    padding: 40px 40px 40px 40px;
+    border-right: 1px solid rgba(201,169,110,0.1);
+    position: relative;
+  }
+
+  .process-step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 52px;
+    font-weight: 700;
+    color: rgba(201,169,110,0.08);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .process-step-title {
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+
+  .process-step-body {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* NICHE */
+  .niche-section {
+    background: var(--mid);
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .niche-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .niche-label::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .niche-title {
+    font-size: clamp(40px, 4vw, 60px);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 28px;
+  }
+
+  .niche-title em { font-style: italic; color: var(--gold); }
+
+  .niche-body {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .niche-features {
+    list-style: none;
+    margin-top: 32px;
+  }
+
+  .niche-features li {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .niche-features li::before {
+    content: '→';
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .niche-visual {
+    position: relative;
+    height: 400px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .niche-ring {
+    position: absolute;
+    border: 1px solid rgba(201,169,110,0.1);
+    border-radius: 50%;
+    animation: slowRotate 20s linear infinite;
+  }
+
+  .niche-ring:nth-child(2) { animation-direction: reverse; animation-duration: 30s; }
+  .niche-ring:nth-child(3) { animation-duration: 15s; }
+
+  @keyframes slowRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .niche-center {
+    text-align: center;
+    z-index: 1;
+  }
+
+  .niche-icon {
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 16px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .niche-icon-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* TOOLS */
+  .tools-section {
+    padding: 100px 60px;
+    background: var(--charcoal);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: rgba(201,169,110,0.1);
+    margin-top: 60px;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .tool-cell {
+    background: var(--charcoal);
+    padding: 36px 28px;
+    text-align: center;
+    transition: background 0.3s ease;
+  }
+
+  .tool-cell:hover { background: var(--dark); }
+
+  .tool-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .tool-role {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .tool-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin: 0 auto 16px;
+    opacity: 0.6;
+  }
+
+  /* CTA */
+  .cta-section {
+    padding: 160px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.07) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold); }
+
+  .cta-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text-light);
+    max-width: 480px;
+    margin: 0 auto 56px;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .btn-ghost {
+    padding: 16px 40px;
+    border: 1px solid rgba(201,169,110,0.2);
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px;
+    border-top: 1px solid rgba(201,169,110,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<nav>
+  <div class="nav-logo">Shihab Media</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <div class="hero-line" style="top:30%; width:60%; left:20%; animation-delay:0s;"></div>
+    <div class="hero-line" style="top:55%; width:40%; left:40%; animation-delay:3s;"></div>
+    <div class="hero-line" style="top:75%; width:50%; left:10%; animation-delay:6s;"></div>
+  </div>
+
+  <div class="hero-eyebrow">Automation Agency · Bangladesh</div>
+  <h1 class="hero-title">We Automate<br><em>Law Firms.</em></h1>
+  <p class="hero-title-2">Done For You.</p>
+  <p class="hero-sub">Shihab Media builds intelligent n8n automation systems that handle client intake, case follow-ups, and document workflows — so attorneys can practice law, not manage processes.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Book a Discovery Call</a>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+  <div class="hero-number">01</div>
+</section>
+
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Law Firm Automation <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Client Intake Systems <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Case Deadline Alerts <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Document Chasers <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">AI-Powered Outreach <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">n8n Workflows <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Done For You <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Law Firm Automation <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Client Intake Systems <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Case Deadline Alerts <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Document Chasers <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">AI-Powered Outreach <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">n8n Workflows <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Done For You <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<section class="section" id="about">
+  <div class="section-label">About the agency</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-title reveal">Built by a builder,<br>not a <em>salesperson.</em></h2>
+      <p class="about-body reveal">Shihab Media is a solo automation agency founded by Shihab — a self-taught automation engineer who has built 19+ production-grade n8n workflows across legal, real estate, and SaaS verticals.</p>
+      <p class="about-body reveal">The focus is singular: personal injury law firms in Canada and Australia that are drowning in manual process. We build, deploy, and maintain the systems so you don't have to think about them.</p>
+    </div>
+    <div class="stat-grid reveal">
+      <div class="stat-item">
+        <div class="stat-number">19+</div>
+        <div class="stat-label">Production Workflows Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Done-For-You Delivery</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">Markets — CA & AU</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">DFY</div>
+        <div class="stat-label">No Learning Curve For You</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services-bg" id="services">
+  <div class="section-label">What we build</div>
+  <h2 class="services-title reveal">The systems that run your <em>firm.</em></h2>
+  <div class="service-list">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <div>
+        <div class="service-name">Client Intake Automation</div>
+        <div class="service-desc">Capture leads from any source — web form, email, referral — and route them through a structured intake flow with zero manual data entry. Integrated with your case management system.</div>
+      </div>
+      <div><span class="service-tag">n8n · AI · Gmail</span></div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">02</div>
+      <div>
+        <div class="service-name">Deadline Alert Systems</div>
+        <div class="service-desc">Automated monitoring of case deadlines, statute of limitations, and filing dates. Multi-channel alerts via Slack, email, and SMS before critical moments arrive.</div>
+      </div>
+      <div><span class="service-tag">Google Sheets · Slack</span></div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">03</div>
+      <div>
+        <div class="service-name">Document Chaser Workflows</div>
+        <div class="service-desc">Stop following up on missing documents manually. Automated sequences send reminders, escalate to attorneys, and log every interaction — so nothing slips through.</div>
+      </div>
+      <div><span class="service-tag">Groq LLaMA · Gmail</span></div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">04</div>
+      <div>
+        <div class="service-name">Client Check-In Sequences</div>
+        <div class="service-desc">Proactive AI-written case status updates sent to clients on a schedule. Reduces inbound "what's happening with my case?" calls by keeping clients informed automatically.</div>
+      </div>
+      <div><span class="service-tag">AI · CRM · Email</span></div>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">05</div>
+      <div>
+        <div class="service-name">AI Cold Outreach Systems</div>
+        <div class="service-desc">Personalized cold email sequences for referral network growth. Three-touch sequences with AI-written bodies, reply detection, and Calendly booking integration.</div>
+      </div>
+      <div><span class="service-tag">Groq · Apify · n8n</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-label">How it works</div>
+  <h2 class="process-title reveal">Simple to start.<br><em>Powerful</em> to run.</h2>
+  <div class="process-steps reveal">
+    <div class="process-step">
+      <div class="process-step-num">01</div>
+      <div class="process-step-title">Discovery Call</div>
+      <div class="process-step-body">30 minutes. We map your current manual processes, find the highest-leverage automation opportunities, and agree on scope.</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">02</div>
+      <div class="process-step-title">Scoped Proposal</div>
+      <div class="process-step-body">A clear, fixed-scope document. You know exactly what gets built, what it connects to, and what it costs. 50% upfront to start.</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">03</div>
+      <div class="process-step-title">Build & Test</div>
+      <div class="process-step-body">We build in n8n, test with your real data and edge cases, and keep you updated throughout. No surprises at delivery.</div>
+    </div>
+    <div class="process-step">
+      <div class="process-step-num">04</div>
+      <div class="process-step-title">Deploy & Maintain</div>
+      <div class="process-step-body">Live and monitored. We handle ongoing maintenance, adjustments, and expansions as your firm scales.</div>
+    </div>
+  </div>
+</section>
+
+<section class="niche-section" id="niche">
+  <div>
+    <div class="niche-label reveal">The niche</div>
+    <h2 class="niche-title reveal">Built exclusively for<br><em>personal injury</em><br>law firms.</h2>
+    <p class="niche-body reveal">We don't do everything for everyone. We build one type of system for one type of firm — and we know your workflow inside out before we start.</p>
+    <ul class="niche-features reveal">
+      <li>High-volume case intake without added headcount</li>
+      <li>Statute of limitations monitoring, automated</li>
+      <li>Client communication without attorney involvement</li>
+      <li>Referral network outreach on autopilot</li>
+      <li>Zero per-case manual administrative work</li>
+    </ul>
+  </div>
+  <div class="niche-visual">
+    <div class="niche-ring" style="width:360px;height:360px;"></div>
+    <div class="niche-ring" style="width:260px;height:260px;border-style:dashed;"></div>
+    <div class="niche-ring" style="width:160px;height:160px;"></div>
+    <div class="niche-center">
+      <div class="niche-icon">⚖</div>
+      <div class="niche-icon-label">Personal Injury</div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section">
+  <div class="section-label">The stack</div>
+  <div class="tools-grid reveal">
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">n8n</span>
+      <span class="tool-role">Workflow engine</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Groq</span>
+      <span class="tool-role">AI inference</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">LLaMA 3.3</span>
+      <span class="tool-role">Language model</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Gmail</span>
+      <span class="tool-role">Email delivery</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Google Sheets</span>
+      <span class="tool-role">Lead management</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Supabase</span>
+      <span class="tool-role">Database</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Slack</span>
+      <span class="tool-role">Human-in-loop</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Apify</span>
+      <span class="tool-role">Lead scraping</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Calendly</span>
+      <span class="tool-role">Booking</span>
+    </div>
+    <div class="tool-cell">
+      <div class="tool-dot"></div>
+      <span class="tool-name">Hugging Face</span>
+      <span class="tool-role">Hosting</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <h2 class="cta-title reveal">Ready to stop<br>doing it <em>manually?</em></h2>
+  <p class="cta-sub reveal">Book a 30-minute discovery call. No pitch deck. Just a conversation about what's eating your team's time and whether we can automate it.</p>
+  <div class="cta-actions reveal">
+    <a href="https://calendly.com/shihabmedia624/30min" class="btn-primary" target="_blank">Book Discovery Call</a>
+    <a href="mailto:shihabmedia624@gmail.com" class="btn-ghost">Send an Email</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">Shihab Media</div>
+  <ul class="footer-links">
+    <li><a href="https://linkedin.com" target="_blank">LinkedIn</a></li>
+    <li><a href="https://calendly.com/shihabmedia624/30min" target="_blank">Book a Call</a></li>
+  </ul>
+  <div class="footer-right">© 2025 · Bangladesh</div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      ring.style.transform = 'translate(-50%, -50%) scale(1.8)';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.transform = 'translate(-50%, -50%) scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
